@@ -215,6 +215,7 @@ Each version is a complete, self-contained specification. All behavioral charact
 *Optional in each version:*
 - `readiness_level` - Maturity level (experimental, beta, production, deprecated)
 - `container_image_access` - Access level (public or private)
+- `container_image_digest` - Immutable image digest for this version (`sha256:` followed by 64 lowercase hex characters). Tags can be re-pushed, digests cannot, so consumers can pull `container_image@digest` to get exactly the image you listed. Get it with `docker buildx imagetools inspect <image>:<version>`. The index does not verify the digest against the registry
 - `source_repository_access` - Source access level (public or private)
 - `input_types` - Supported input data types
 - `output_types` - Supported output data types

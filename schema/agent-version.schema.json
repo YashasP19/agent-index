@@ -20,6 +20,11 @@
       "description": "Container image access level for this version",
       "enum": ["public", "private", null]
     },
+    "container_image_digest": {
+      "type": ["string", "null"],
+      "description": "Optional immutable digest of this version's container image (e.g., sha256:<64 hex chars>). Tags can be re-pushed; a digest cannot. When present, consumers can pull container_image@digest to get exactly the image the developer listed. Metadata only: the index does not verify that the digest matches the registry.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
     "source_repository_access": {
       "type": ["string", "null"],
       "description": "Source repository access level for this version",

@@ -235,6 +235,11 @@ class IndexBuilder:
         if container_base and version_tag:
             merged_data['container_image_full'] = f"{container_base}:{version_tag}"
 
+        # Digest-pinned reference (only when the version declares a digest)
+        digest = latest_version.get('container_image_digest')
+        if container_base and digest:
+            merged_data['container_image_pinned'] = f"{container_base}@{digest}"
+
         # Add computed fields
         merged_data['_id'] = f"{developer_name}/{agent_name}"
         merged_data['_index_name'] = f"@{developer_name}/{agent_name}"
@@ -250,6 +255,7 @@ class IndexBuilder:
                     'version': version_string,
                     'is_latest': version_string == latest_version_string,
                     'readiness_level': version_data.get('readiness_level'),
+                    'container_image_digest': version_data.get('container_image_digest'),
                     # Include requirements that vary by version
                     'model_dependencies': version_data.get('model_dependencies'),
                     'required_egress': version_data.get('required_egress'),
@@ -417,6 +423,7 @@ class IndexBuilder:
                 # Repository info (needed for install/view source)
                 'container_image': agent.get('container_image'),
                 'container_image_access': agent.get('container_image_access', 'private'),
+                'container_image_digest': agent.get('container_image_digest'),
                 'source_repository_url': agent.get('source_repository_url'),
                 'source_repository_access': agent.get('source_repository_access', 'private'),
 
